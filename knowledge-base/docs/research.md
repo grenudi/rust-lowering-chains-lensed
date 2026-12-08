@@ -46,3 +46,28 @@ Found
 
 About
 : ra-fork
+
+
+<a id="ra-fork-cut-tag-measured"></a>
+### ra-fork-cut-tag-measured
+
+Date
+: 2026-12-08
+
+Brief
+: rust-analyzer pinned at rhizoid's cut tag 2026-12-07-cut.1; use-worktree changes our tests, use-tag restores; the bridge misses fork edits in our crate's diagnostics
+
+Question
+: Does the crate build from the cut tag rhizoid writes, does an edit in a cutting worktree reach our tests through use-worktree and back through use-tag, and does rust-ide-one go to definition and show diagnostics across both?
+
+Found
+: Measured 2026-12-08 with rhizoid 0.3.16 (git-rhizoid/rhizoid v0.3.16, #67 #68), in the cutting's form.
+1. Pin. rhizoid.graph.toml: cut_tags = "" on the [[fork]] grenudi/rust-analyzer; a [[tool]] ra_ap_syntax (source grenudi/rust-analyzer, tag_prefix "", tag_suffix "-cut.N", pin Cargo.toml key dependencies.ra_ap_syntax.tag, gate make check-rust, also Cargo.lock). `rhizoid update grenudi/rust-analyzer now` tagged and pushed 2026-12-07-cut.1 (658bdccc, rhizoid/patch's tip: upstream master c8e2fba1 plus .rhizoid/module.toml). Cargo.toml takes ra_ap_syntax = { git = grenudi/rust-analyzer, tag = "2026-12-07-cut.1", package = "syntax" }, written once at the tag rhizoid wrote (as rhizoid's own tests pin a cut); syntax, parser, stdx and edition 0.0.0 now come from that tag in Cargo.lock in place of ra_ap_* 0.0.370 from crates.io. make check-rust green (fmt, clippy -D warnings, 6+1+1 tests). rhizoid status: the pin current.
+2. Edit loop. A worktree of the cutting at the tag (AGENT_WORKTREES/rust-analyzer/rhizoid/ra-fork-edit-loop); `rhizoid use-worktree grenudi/rust-analyzer WT` wrote the marked [patch."https://github.com/grenudi/rust-analyzer"] syntax -> WT/crates/syntax into .cargo/config.toml, kept out through .git/info/exclude; status said patched-to-worktree (drift). A probe in incremental_reparse (return None on any insert) failed 4 of 6 tests in tests/document.rs. `rhizoid use-tag` removed the file; with the probes still in the worktree the tests passed again, 6 of 6. Finding: after use-tag, Cargo.lock still names the worktree path until cargo relocks (cargo test --locked refuses; any cargo command without --locked rewrites it back to the tag).
+3. Zed's bridge (rust-ide-one). Go to definition from this crate (incremental_reparse) answered from the worktree file, the probe line in it. Diagnostics in the cutting: a bridge rooted at the worktree reported the probe E0308 at reparsing.rs:29 once its cargo check over rust-analyzer's workspace finished (about 9 minutes). Diagnostics in this crate from an edit in the cutting: not shown - a probe that gave Parse::reparse a fourth argument (cargo check: E0061 at our src/lib.rs call) left this crate's bridge with no diagnostic, and its hover still gave the old three-argument signature more than ten minutes later: the bridge for this crate does not see a change on disk to a file outside its workspace folder. A gap for rust-ide-one's owner, not worked around here. Zed's own window not looked at by eye.
+
+About
+: ra-fork
+
+Supersedes
+: ra-fork-measured

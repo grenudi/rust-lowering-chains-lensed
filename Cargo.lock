@@ -58,6 +58,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9bda8e21c04aca2ae33ffc2fd8c23134f3cac46db123ba97bd9d3f3b8a4a85e1"
 
 [[package]]
+name = "edition"
+version = "0.0.0"
+source = "git+https://github.com/grenudi/rust-analyzer?tag=2026-12-07-cut.1#658bdccce3f941aa752f5ecbb85de77536e01c09"
+
+[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -121,6 +126,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
+name = "parser"
+version = "0.0.0"
+source = "git+https://github.com/grenudi/rust-analyzer?tag=2026-12-07-cut.1#658bdccce3f941aa752f5ecbb85de77536e01c09"
+dependencies = [
+ "drop_bomb",
+ "edition",
+ "ra-ap-rustc_lexer",
+ "rustc-literal-escaper",
+ "stdx",
+ "tracing",
+ "winnow",
+]
+
+[[package]]
 name = "pin-project-lite"
 version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -156,66 +175,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ra_ap_edition"
-version = "0.0.370"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "435a999f09893ae3795cd2fc9fe53508c1f8d80530f343190288478fbbc04914"
-
-[[package]]
-name = "ra_ap_parser"
-version = "0.0.370"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aee6c2dcb25750753952779dc9733c10e3200e201d6c5eb4f57ff6701da72839"
-dependencies = [
- "drop_bomb",
- "ra-ap-rustc_lexer",
- "ra_ap_edition",
- "ra_ap_stdx",
- "rustc-literal-escaper",
- "tracing",
- "winnow",
-]
-
-[[package]]
-name = "ra_ap_stdx"
-version = "0.0.370"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "826749ca7b844ddfbacfb8a030d6b0b0965970f67a0e79ebdb927ae5997e80f9"
-dependencies = [
- "crossbeam-channel",
- "crossbeam-utils",
- "itertools",
- "jod-thread",
- "libc",
- "miow",
- "thin-vec",
- "tracing",
- "windows-sys",
-]
-
-[[package]]
-name = "ra_ap_syntax"
-version = "0.0.370"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5022310253e70897c1700d58fb8c6c801c6f123f3a865ee610803b5973293310"
-dependencies = [
- "either",
- "itertools",
- "ra-ap-rustc_lexer",
- "ra_ap_parser",
- "ra_ap_stdx",
- "rowan",
- "rustc-hash 2.1.4",
- "rustc-literal-escaper",
- "smallvec",
- "smol_str",
- "tracing",
- "triomphe",
- "unicode-ident",
- "unicode-properties",
-]
-
-[[package]]
 name = "rowan"
 version = "0.18.0-alpha.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -232,7 +191,7 @@ dependencies = [
 name = "rust-lowering-chains-lensed"
 version = "0.1.0"
 dependencies = [
- "ra_ap_syntax",
+ "syntax",
 ]
 
 [[package]]
@@ -290,6 +249,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "stdx"
+version = "0.0.0"
+source = "git+https://github.com/grenudi/rust-analyzer?tag=2026-12-07-cut.1#658bdccce3f941aa752f5ecbb85de77536e01c09"
+dependencies = [
+ "crossbeam-channel",
+ "crossbeam-utils",
+ "itertools",
+ "jod-thread",
+ "libc",
+ "miow",
+ "thin-vec",
+ "tracing",
+ "windows-sys",
+]
+
+[[package]]
 name = "syn"
 version = "3.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -298,6 +273,27 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "syntax"
+version = "0.0.0"
+source = "git+https://github.com/grenudi/rust-analyzer?tag=2026-12-07-cut.1#658bdccce3f941aa752f5ecbb85de77536e01c09"
+dependencies = [
+ "either",
+ "itertools",
+ "parser",
+ "ra-ap-rustc_lexer",
+ "rowan",
+ "rustc-hash 2.1.4",
+ "rustc-literal-escaper",
+ "smallvec",
+ "smol_str",
+ "stdx",
+ "tracing",
+ "triomphe",
+ "unicode-ident",
+ "unicode-properties",
 ]
 
 [[package]]

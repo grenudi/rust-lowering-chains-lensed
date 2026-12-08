@@ -81,10 +81,10 @@ Status
 : open
 
 Note
-: 2026-12-08 (decision 2026-12-08-rust-analyzer-taken-as-a-rhizoid-cutting, research ra-fork-measured): the cutting exists (rhizoid add: grenudi/rust-analyzer, rhizoid/patch, recorded in rhizoid.graph.toml); the git dependency (package = syntax) and the edit loop through a cutting worktree with a local [patch] are measured - a probe edit failed 4 of tests/document.rs, rust-ide-one went to definition in the worktree. Left: the Cargo.toml pin, a cut tag written by rhizoid bump - rhizoid cannot cut dated releases yet. The id keeps the submodule's name; the item is the cutting.
+: 2026-12-08 (decision 2026-12-08-rust-analyzer-taken-as-a-rhizoid-cutting, research ra-fork-cut-tag-measured, rhizoid 0.3.16): pinned - Cargo.toml takes ra_ap_syntax from grenudi/rust-analyzer at 2026-12-07-cut.1, the tag rhizoid update wrote; the [[tool]] edge in rhizoid.graph.toml lets bump move it. Edit loop measured through rhizoid use-worktree / use-tag: a probe failed 4 of 6 tests in tests/document.rs, use-tag brought them back. Go to definition across both and diagnostics in the cutting (a bridge rooted at the worktree) measured. Left: this crate's diagnostics after an edit in the cutting - the bridge's gap in waits. The id keeps the submodule's name; the item is the cutting.
 
 Waits
-: rhizoid's owner: cut tags after dated releases (rhizoid backlog cuttings-take-dated-release-tags), so a pin exists for rhizoid to write; and the consumer's build against a cutting worktree, a local [patch] rhizoid writes and removes (consumer-builds-against-cutting-worktree) - until then no override lands here
+: rust-ide-one's owner: the bridge for this crate does not see an edit on disk to a file outside its workspace folder (a cutting worktree patched in by use-worktree), so this crate's diagnostics miss a change made in the cutting (research ra-fork-cut-tag-measured, raised to the lane coordinator 2026-12-08)
 
 About
 : ra-fork

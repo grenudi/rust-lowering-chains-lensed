@@ -1,7 +1,8 @@
 # The edges this repository follows, read by rhizoid.
 fork_org = "grenudi"
 
-# a cutting (rhizcut) of rust-lang/rust-analyzer; its changes on rhizoid/patch
+# a cutting (rhizcut) of rust-lang/rust-analyzer; its changes on rhizoid/patch, cut after its dated releases
+# (2026-12-07 -> 2026-12-07-cut.N)
 [[fork]]
 fork = "grenudi/rust-analyzer"
 branch = "master"
@@ -9,3 +10,17 @@ upstream = "rust-lang/rust-analyzer"
 upstream_branch = "master"
 patches = "rhizoid/patch"
 added = "add"
+cut_tags = ""
+
+# rust-analyzer's syntax crate, taken from the cutting at a cut tag; rhizoid's bump moves it, use-worktree/use-tag
+# point it at a worktree of the cutting and back
+[[tool]]
+name = "ra_ap_syntax"
+source = "grenudi/rust-analyzer"
+tag_prefix = ""
+tag_suffix = "-cut.N"
+pin = "Cargo.toml"
+key = "dependencies.ra_ap_syntax.tag"
+gate = ["make", "check-rust"]
+also = ["Cargo.lock"]
+followers = ["grenudi/rust-lowering-chains-lensed"]

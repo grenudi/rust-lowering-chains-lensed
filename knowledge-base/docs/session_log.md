@@ -40,3 +40,24 @@ Rejected
 
 About
 : ra-fork
+
+---
+
+
+<a id="2026-12-08-ra-fork-pinned-at-cut-tag"></a>
+### rust-analyzer pinned at rhizoid's cut tag
+
+Entry date
+: 2026-12-08
+
+Done
+: Installed rhizoid 0.3.16; set cut_tags on the cutting and a [[tool]] edge for ra_ap_syntax; rhizoid update tagged 2026-12-07-cut.1; Cargo.toml and Cargo.lock take the syntax crate from that tag; measured use-worktree / use-tag and rust-ide-one across both (research ra-fork-cut-tag-measured).
+
+Considered
+: Pinning the plain upstream tag 2026-12-07 first and letting bump move it to the cut; writing the tag rhizoid wrote, as rhizoid's own tests pin a cut.
+
+Rejected
+: A plain upstream tag as the first pin: rhizoid never moves a pin to or from a plain upstream tag the fork carries, it would drop the patches. Forcing the bridge to reload or restarting it to show diagnostics: that bends around the gap; it goes to rust-ide-one's owner.
+
+About
+: ra-fork
