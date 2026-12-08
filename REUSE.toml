@@ -1,0 +1,9 @@
+# The licences of this repository, per path (https://reuse.software/spec-3.3/#reusetoml). Everything here is 0BSD
+# (one-research decision 2026-12-07-rhizoid-now-the-rhizome-the-vision-0bsd-until-the-law-turns), its text in LICENSE;
+# tests/fixtures/broker.rs is rust-ide-one's own src/broker.rs (a3fcb00), 0BSD there too.
+version = 1
+
+[[annotations]]
+path = ["**"]
+SPDX-FileCopyrightText = "2026 grenudi"
+SPDX-License-Identifier = "0BSD"

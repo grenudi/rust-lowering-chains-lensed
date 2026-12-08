@@ -1,0 +1,16 @@
+# The crate, built and tested on every change: formatted, no clippy warning, every test (tests/ - the document's
+# measures, and the carried-over test that no text crosses the kernel between an edit and the shape).
+name: rust
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: make check-rust

@@ -1,0 +1,18 @@
+# The editor core of the lens (the author's way of working: join where the shape is made): a document that is
+# rust-analyzer's lossless tree, not a text buffer. src/lib.rs - the document; tests/ - its tests, carried over
+# from one-research's research lens-into-lowering-chain (2026-12-08).
+[package]
+name = "rust-lowering-chains-lensed"
+version = "0.0.0"
+edition = "2024"
+# ra_ap_syntax 0.0.370 needs 1.98.
+rust-version = "1.98"
+license = "0BSD"
+repository = "https://github.com/grenudi/rust-lowering-chains-lensed"
+description = "An editor core whose document is rust-analyzer's lossless syntax tree: keystrokes re-shape only what they touch, text is drawn only when shown"
+publish = false
+
+[dependencies]
+# rust-analyzer's tree-maker, linked in (decision 2026-12-08-the-lens-joins-at-rust-analyzers-tree in one-research),
+# pinned: its API moves every week.
+ra_ap_syntax = "=0.0.370"
