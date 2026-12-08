@@ -6,8 +6,8 @@
 - [Decisions](decisions.md): 4
 - [Hardware](hardware.md): 0
 - [Kinds](kinds.md): 7
-- [Research](research.md): 2
-- [Session Log](session_log.md): 2
+- [Research](research.md): 3
+- [Session Log](session_log.md): 3
 - [Sources](sources.md): 3
 - [Subjects](subjects.md): 4
 - [Summaries](summaries.md): 1
