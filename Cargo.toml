@@ -3,7 +3,7 @@
 # from one-research's research lens-into-lowering-chain (2026-12-08).
 [package]
 name = "rust-lowering-chains-lensed"
-version = "0.0.0"
+version = "0.1.0"
 edition = "2024"
 # ra_ap_syntax 0.0.370 needs 1.98.
 rust-version = "1.98"
