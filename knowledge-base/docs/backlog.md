@@ -9,7 +9,7 @@ Status
 : done
 
 Note
-: Moved here from one-research's lens-editor-core (the author, 2026-12-08: a repository of its own). Built 2026-12-08: src/lib.rs, Document; its first measures are Reshaped per round and Measures per document (rounds by strategy - token, block, whole file - and by unit kind). Next: analysis-holds-the-tree, blocked upstream.
+: Moved here from one-research's lens-editor-core (the author, 2026-12-08: a repository of its own). Built 2026-12-08 and released as v0.1.0 (PR 1, release PR 2): src/lib.rs, Document; its first measures are Reshaped per round and Measures per document (rounds by strategy - token, block, whole file - and by unit kind). Next: analysis-holds-the-tree, blocked upstream.
 
 About
 : document
