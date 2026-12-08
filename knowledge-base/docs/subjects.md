@@ -21,3 +21,10 @@ What
 
 What
 : How grenudi/rust-lowering-chains-lensed is made: its base, checks, licence, releases and owner
+
+
+<a id="ra-fork"></a>
+### rust-analyzer's fork in the project space
+
+What
+: rust-analyzer's source as a grenudi fork carried by rhizoid, a shallow submodule the crate builds against, so experiments alter its code directly
