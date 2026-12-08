@@ -5,7 +5,7 @@
 name = "rust-lowering-chains-lensed"
 version = "0.1.0"
 edition = "2024"
-# rust-analyzer's syntax crate at 2026-12-07-cut.1 needs 1.98.
+# the pinned rust-analyzer syntax crate needs 1.98.
 rust-version = "1.98"
 license = "0BSD"
 repository = "https://github.com/grenudi/rust-lowering-chains-lensed"

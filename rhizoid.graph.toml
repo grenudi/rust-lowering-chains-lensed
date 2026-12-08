@@ -21,6 +21,7 @@ tag_prefix = ""
 tag_suffix = "-cut.N"
 pin = "Cargo.toml"
 key = "dependencies.ra_ap_syntax.tag"
-gate = ["make", "check-rust"]
+# the gate relocks (no --locked): bump moves the tag in Cargo.toml and the lock follows; CI checks it --locked
+gate = ["cargo", "test"]
 also = ["Cargo.lock"]
 followers = ["grenudi/rust-lowering-chains-lensed"]
