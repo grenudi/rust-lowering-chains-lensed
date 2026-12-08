@@ -10,7 +10,7 @@
 - [Session Log](session_log.md): 3
 - [Sources](sources.md): 3
 - [Subjects](subjects.md): 4
-- [Summaries](summaries.md): 1
+- [Summaries](summaries.md): 2
 - [Thing Answers](thing_answers.md): 11
 - [Thing Questions](thing_questions.md): 11
 - [Things](things.md): 1
