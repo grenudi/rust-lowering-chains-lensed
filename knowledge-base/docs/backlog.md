@@ -72,3 +72,28 @@ Needs
 
 Proof
 : the_analysis_host_holds_the_editors_tree passes against Document
+
+
+<a id="ra-fork-submodule"></a>
+### rust-analyzer forked under grenudi, carried by rhizoid (upstream tracked automatically, our changes a topic with tags), a shallow submodule here that Cargo builds against under the ra_ap_* names
+
+Status
+: open
+
+Note
+: Look around first and measure: Cargo builds crates/parser, crates/syntax, crates/base-db from outside their workspace as renamed path dependencies; rhizoid with a fork used as a submodule (ask its coordinator); land, CI checkout and the ideal-agent guard with a submodule. rowan forked only if a change needs it. Pins moved only by rhizoid. Nothing to rust-analyzer upstream (lens-tree-asked-upstream waits on the author's go).
+
+About
+: ra-fork
+
+Opened
+: 2026-12-08
+
+Needs
+: build
+
+Proof
+: an edit in the fork changes this crate's build and tests, and Zed (rust-ide-one) goes to definition and shows diagnostics across both - measured
+
+Rank
+: 1

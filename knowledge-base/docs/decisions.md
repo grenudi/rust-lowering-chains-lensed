@@ -50,3 +50,31 @@ Research
 
 Tracked by
 : editor-core
+
+
+<a id="2026-12-08-rust-analyzer-s-source-joins-the-project-space"></a>
+### 2026-12-08-rust-analyzer-s-source-joins-the-project-space
+
+Date
+: 2026-12-08
+
+Brief
+: rust-analyzer's source joins the project space as a grenudi fork carried by rhizoid, a shallow submodule the crate builds against under the ra_ap_* names
+
+Decision
+: One fork of rust-analyzer (parser, syntax and base-db live in one repository) under grenudi, carried by rhizoid: upstream tracked automatically, our changes a topic with tags, pins moved only by rhizoid. A shallow git submodule in this repository; Cargo path dependencies into it renamed to the ra_ap_* names the code uses. rowan stays the published crate unless a change needs it. Nothing is sent to rust-analyzer upstream without the author's go.
+
+Why
+: The author's turns 2026-12-08-122815 (control of the source for the experiments, edit it directly, highlights and go-to-definition in the IDE, one project space) and 2026-12-08-123418 (his go, under a lane owner); the Top's answer between them.
+
+Rejected
+: Depending on the published ra_ap_* crates only: their source cannot be altered for an experiment. A vendored copy: loses upstream tracking. Forking only the AST crates as separate repositories: parser, syntax and base-db share one workspace and one history.
+
+About
+: ra-fork
+
+Scope
+: rust-lowering-chains-lensed builders; rhizoid (carries the fork); the lane coordinator
+
+Tracked by
+: ra-fork-submodule
