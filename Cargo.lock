@@ -230,7 +230,7 @@ dependencies = [
 
 [[package]]
 name = "rust-lowering-chains-lensed"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "ra_ap_syntax",
 ]
