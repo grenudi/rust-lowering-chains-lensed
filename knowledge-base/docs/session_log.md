@@ -19,3 +19,24 @@ Rejected
 
 About
 : repository
+
+---
+
+
+<a id="2026-12-08-ra-fork-measured"></a>
+### rust-analyzer's fork became a rhizoid cutting; the submodule was measured and dropped
+
+Entry date
+: 2026-12-08
+
+Done
+: rhizoid add made grenudi/rust-analyzer (rhizoid/patch), recorded in rhizoid.graph.toml. Measured a shallow submodule, then - on the author's correction - the cutting's form: a renamed Cargo git dependency and the edit loop through a cutting worktree with a local [patch]; probe edits failed our tests, rust-ide-one went to definition across (research ra-fork-measured). The Cargo pin waits on rhizoid cutting dated releases.
+
+Considered
+: A shallow submodule with path dependencies (built, CI could check it out); [patch.crates-io] onto the source crates; forking rowan.
+
+Rejected
+: The submodule: rhizoid's decision 2026-11-23-reference-edge rejects it, and the author corrected his word. [patch.crates-io]: the source crates are syntax 0.0.0, not ra_ap_syntax 0.0.370. rowan: no change needs it yet. A pin by hand until a cut exists: rhizoid's to move.
+
+About
+: ra-fork

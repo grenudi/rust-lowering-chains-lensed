@@ -53,6 +53,8 @@ assert_eq!(doc.draw(), "fn main() { let b = 2; let a = 1; }\n");
 - `tests/` - `no_text_crosses.rs` (carried over from one-research's research: a keystroke re-shapes only what it
   touched, and no byte crosses the kernel between an edit and the shape; alone in its binary), `document.rs` (the
   measures, the projection), `fixtures/broker.rs` (rust-ide-one a3fcb00 `src/broker.rs`, the file the research measured)
+- `rhizoid.graph.toml` - the edges rhizoid reads for this repository: grenudi/rust-analyzer, a cutting (our changes on
+  `rhizoid/patch`) that the crate is to build against at a cut tag rhizoid writes (item ra-fork-submodule)
 - `knowledge-base/` - the tad base: decisions (with what was rejected), research, backlog, the author's turns ([its map](knowledge-base/README.md))
 - `Makefile` - `make check-rust` (what the crate's CI runs), `make verify` (the base's)
 - `.github/workflows/` - `rust.yml` (fmt, clippy, tests), `tad.yml` (the base, licences), `release.yml`

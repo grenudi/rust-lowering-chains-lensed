@@ -1,0 +1,11 @@
+# The edges this repository follows, read by rhizoid.
+fork_org = "grenudi"
+
+# a cutting (rhizcut) of rust-lang/rust-analyzer; its changes on rhizoid/patch
+[[fork]]
+fork = "grenudi/rust-analyzer"
+branch = "master"
+upstream = "rust-lang/rust-analyzer"
+upstream_branch = "master"
+patches = "rhizoid/patch"
+added = "add"
