@@ -1,0 +1,52 @@
+<!-- Generated from data/ by tad. Do not edit by hand. -->
+
+# Decisions
+
+<a id="2026-12-08-the-editor-core-has-a-repository-of-its-own"></a>
+### 2026-12-08-the-editor-core-has-a-repository-of-its-own
+
+Date
+: 2026-12-08
+
+Brief
+: The editor core lives in grenudi/rust-lowering-chains-lensed (the author's choice), made like rust-ide-one: base in knowledge-base/, cargo and tad checks, 0BSD, public; nothing is named lens
+
+Decision
+: 1. The lens editor core has a repository of its own, grenudi/rust-lowering-chains-lensed, public; one crate of the same name at its root. 2. Made as rust-ide-one is: a tad base in knowledge-base/ (tad init, then ideal-knowledge-base's follow.sh at 0.34.1; its own subjects table), AGENTS.md and CLAUDE.md, a Makefile (check-rust, verify), CI for the crate (fmt, clippy -D warnings, tests) and the base (make verify, licences), Conventional Commits, release-please for its versions (tags vX.Y.Z; a library, taken as a git dependency at its tag), 0BSD (REUSE.toml). Owned by rust-lowering-chains-lensed-builder. 3. Its words follow one-research's 2026-12-08-lens-names-a-way-of-working: the repository's name is the author's; inside, nothing is named lens - the document is Document, its rounds Reshaped and Measures. The question and its research stay in one-research; this base holds the building.
+
+Why
+: The author, 2026-12-08T09:14:50+01:00: a new repository, 'to keep it simple' (turn 2026-12-08-091450), answering the Top's question rust-ide-one or a new one. The brief asked for it to be made as our other Rust tool repositories are (rust-ide-one, tad-engine), by the ecosystem's starts.
+
+Rejected
+: rust-ide-one: the author chose a repository of its own. A crate named lens-editor-core: names a part lens, which 2026-12-08-lens-names-a-way-of-working rules out. The base at the root (one-research's shape): it mixes data/ and docs/ with the crate's src/ and tests/; rust-ide-one keeps a crate's base in knowledge-base/. tad init's workflow inside knowledge-base/.github: GitHub runs only the root's, and its path to install-tad.sh is the root's; the root's workflow is rust-ide-one's form instead. A binary release through the package conveyor: a library has no binary to build.
+
+About
+: repository
+
+
+<a id="2026-12-08-the-document-is-the-tree"></a>
+### 2026-12-08-the-document-is-the-tree
+
+Date
+: 2026-12-08
+
+Brief
+: The document is rust-analyzer's Parse<SourceFile>, always the parser's tree: keystrokes via Parse::reparse, a SyntaxEditor edit committed as one reparse of the part it changed; every round measured
+
+Decision
+: 1. A Document holds one source file as ra_ap_syntax's Parse<SourceFile> (=0.0.370, pinned: its API moves weekly) and its edition; the text goes in once, at open. 2. A keystroke (delete a range, insert a string) goes to Parse::reparse: one token, else the smallest {} unit the reparser takes, else the whole file. 3. A typed edit is a closure over a SyntaxEditor on the document's tree; the smallest node or token outside which the editor's tree shares every green with the document's is found from the root down (the path to the change, never the whole tree), and that part is handed to Parse::reparse as one round, so the document is always the tree the parser makes. 4. Each round returns Reshaped - its strategy (Token, Block, WholeFile, Nothing), the unit's kind and range, the tokens and bytes made anew against the whole file - and the document counts its rounds (Measures: keystrokes, edits, by strategy, by unit kind): the first measures of one-research's lens-editor-core. A round is the whole file when neither the first nor the last token of the file was kept. 5. draw() makes the text from the tree when someone looks; write(path) writes it when the chain runs; nothing reads it back.
+
+Why
+: Carries out one-research's 2026-12-08-the-lens-joins-at-rust-analyzers-tree, point 1, and its measured probe: a letter re-lexes one token, a statement its body, the whole file only on an unbalanced brace, and no byte crosses the kernel (tests/no_text_crosses.rs, carried over). Point 3's rule follows from ra_ap_syntax itself: no public call makes a Parse from a green tree (backlog parse-from-a-green-tree), and keeping the parser's tree means every later keystroke can be re-shaped incrementally.
+
+Rejected
+: Holding SyntaxEditor's new root as the document: no Parse can be made from it, so the next keystroke could only re-parse the drawn text whole - text between the edit and the shape. Rebuilding a Parse through SyntaxTreeBuilder: every green made anew, nothing shared. A text buffer diffed into the tree: the seam the lens removes. Counting new elements by a set of every green address (the research's probe): the whole tree per round; the walk down the one differing child costs the path. Telling a fallback by the unit being the root: in a file of one item the walk stops inside it; the first and last token kept or not is the reparser's own signature.
+
+About
+: document
+
+Research
+: statement-unit-on-broker
+
+Tracked by
+: editor-core

@@ -1,0 +1,20 @@
+# Releases, automated: release-please keeps a release pull request open from the conventional commits (the version
+# in Cargo.toml and CHANGELOG.md); merging it (land merges release pull requests) tags vX.Y.Z with its GitHub
+# release. A library: the release is the tagged source, taken as a git dependency at its tag.
+name: release
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@v5
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

@@ -1,0 +1,23 @@
+# This database holds, as tad (creation-guidelines/tad-engine) checks it: every row and every rule, the files in
+# canonical form, and the pages what the data renders to - `make verify`, the one list; and every tracked file has a
+# licence. tad comes from its pinned release (knowledge-base/bin/install-tad.sh: the version there is the pin).
+name: tad
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: tad, from its pinned release
+        run: TAD_DEST="$HOME/.local/bin" ./knowledge-base/bin/install-tad.sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: tad's SQL engine (DuckDB, pinned), for the named records and queries
+        run: tad engine
+      - name: Data valid, canonical, pages fresh
+        run: make verify
+      - name: Every tracked file has a licence (REUSE.toml), its text present
+        run: sh knowledge-base/bin/check-licences.sh
