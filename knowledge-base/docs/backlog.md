@@ -75,13 +75,16 @@ Proof
 
 
 <a id="ra-fork-submodule"></a>
-### rust-analyzer forked under grenudi, carried by rhizoid (upstream tracked automatically, our changes a topic with tags), a shallow submodule here that Cargo builds against under the ra_ap_* names
+### rust-analyzer as a rhizoid cutting under grenudi, consumed as a Cargo git dependency at a cut tag rhizoid writes, edited through a worktree of the cutting
 
 Status
 : open
 
 Note
-: Look around first and measure: Cargo builds crates/parser, crates/syntax, crates/base-db from outside their workspace as renamed path dependencies; rhizoid with a fork used as a submodule (ask its coordinator); land, CI checkout and the ideal-agent guard with a submodule. rowan forked only if a change needs it. Pins moved only by rhizoid. Nothing to rust-analyzer upstream (lens-tree-asked-upstream waits on the author's go).
+: 2026-12-08 (decision 2026-12-08-rust-analyzer-taken-as-a-rhizoid-cutting, research ra-fork-measured): the cutting exists (rhizoid add: grenudi/rust-analyzer, rhizoid/patch, recorded in rhizoid.graph.toml); the git dependency (package = syntax) and the edit loop through a cutting worktree with a local [patch] are measured - a probe edit failed 4 of tests/document.rs, rust-ide-one went to definition in the worktree. Left: the Cargo.toml pin, a cut tag written by rhizoid bump - rhizoid cannot cut dated releases yet. The id keeps the submodule's name; the item is the cutting.
+
+Waits
+: rhizoid's owner: cut tags after dated releases (rhizoid backlog cuttings-take-dated-release-tags), so a pin exists for rhizoid to write; and the consumer's build against a cutting worktree, a local [patch] rhizoid writes and removes (consumer-builds-against-cutting-worktree) - until then no override lands here
 
 About
 : ra-fork
@@ -93,7 +96,7 @@ Needs
 : build
 
 Proof
-: an edit in the fork changes this crate's build and tests, and Zed (rust-ide-one) goes to definition and shows diagnostics across both - measured
+: an edit in the cutting changes this crate's build and tests, and Zed (rust-ide-one) goes to definition and shows diagnostics across both - measured in the cutting's form (diagnostics were measured only with the dropped submodule); the pin a cut tag rhizoid wrote
 
 Rank
 : 1

@@ -27,4 +27,4 @@ What
 ### rust-analyzer's fork in the project space
 
 What
-: rust-analyzer's source as a grenudi fork carried by rhizoid, a shallow submodule the crate builds against, so experiments alter its code directly
+: rust-analyzer's source in the project space: grenudi's rhizoid cutting of it, which the crate is to consume as a Cargo git dependency at a cut tag rhizoid writes, edited through a worktree of the cutting

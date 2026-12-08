@@ -78,3 +78,37 @@ Scope
 
 Tracked by
 : ra-fork-submodule
+
+
+<a id="2026-12-08-rust-analyzer-taken-as-a-rhizoid-cutting"></a>
+### 2026-12-08-rust-analyzer-taken-as-a-rhizoid-cutting
+
+Date
+: 2026-12-08
+
+Brief
+: rust-analyzer joins as a rhizoid cutting, consumed as a Cargo git dependency at a cut tag rhizoid writes; edits go through a worktree of the cutting - no submodule
+
+Decision
+: In place of the submodule: grenudi/rust-analyzer is a rhizoid cutting (made by rhizoid add, recorded in this repository's rhizoid.graph.toml; tracking master pristine, our changes on rhizoid/patch or topics). The crate consumes it as a Cargo git dependency renamed to ra_ap_syntax (package = syntax) at a cut tag that rhizoid writes and bumps, gate make check-rust. The source is edited in a worktree of the cutting (AGENT_WORKTREES/rust-analyzer/rhizoid/NAME), and our build and the editor see it through a local [patch] on the fork's URL that is never committed. Until rhizoid can cut rust-analyzer's dated releases, the crate stays on the published ra_ap_syntax 0.0.370 (the same source as tag 2026-12-07) and no pin is moved by hand.
+
+Why
+: The author's turn of 2026-12-08 (he said submodule, but rhizoid's own reasoning chose other git machinery for this); rhizoid's decisions 2026-11-23-reference-edge and 2026-11-23-cuttings-live-in-the-graph and its done item cutting-as-cargo-dependency; research ra-fork-measured (the git dependency and the worktree loop measured).
+
+Rejected
+: A shallow submodule (the amended decision): rhizoid rejected it - it puts the reference inside the tree, where it is built and merged - and has no gitlink pin. A Cargo git rev or plain upstream tag pinned by hand until a cut exists: a pin rhizoid does not move, which it is meant to own (practice: gaps raised, not bent around). A committed path dependency into a worktree: a path on one machine, absent in CI.
+
+About
+: ra-fork
+
+Research
+: ra-fork-measured
+
+Amends
+: 2026-12-08-rust-analyzer-s-source-joins-the-project-space
+
+Scope
+: rust-lowering-chains-lensed builders; rhizoid (carries the cutting, writes the pin); the lane coordinator
+
+Tracked by
+: ra-fork-submodule

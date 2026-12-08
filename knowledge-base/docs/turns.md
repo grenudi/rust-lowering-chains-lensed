@@ -51,3 +51,22 @@ About
 
 After
 : 2026-12-08-122815
+
+
+<a id="2026-12-08-123756"></a>
+### 2026-12-08-123756
+
+At
+: 2026-12-08T12:37:56.952Z
+
+By
+: author
+
+Text
+: i said submodule but there are some other git machinery that was explored and chosen as best for it in gitrhizoid own resoning docs somewhere, makes sense to check if they are still there
+
+About
+: ra-fork-submodule
+
+After
+: 2026-12-08-123418
