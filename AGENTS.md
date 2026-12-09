@@ -1,7 +1,9 @@
 # AGENTS.md - rust-lowering-chains-lensed
 
 **Owner**: `rust-lowering-chains-lensed-builder` - the role that keeps this repository, whichever session holds it
-(signing as `builder--rust-lowering-chains-lensed--PURPOSE.RUN`); another session sends it the change and does not
+(signing as `builder--rust-lowering-chains-lensed--PURPOSE.RUN`), its owner session titled
+`lc-rlcl-o--lane-coordinator--rust-lowering-chains-lensed--owner`, which starts its builders (decision
+2026-12-09-one-lasting-owner-per-project); another session sends it the change and does not
 land here itself.
 
 The editor core of the lens (the author's way of working: join where the shape is made; the drawn text is a
