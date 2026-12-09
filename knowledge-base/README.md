@@ -11,4 +11,4 @@ them. The root tad.toml names this folder, so tad and ikb find it from anywhere 
 - `records/` - the named records `ikb` writes through, one SQL file each (`subject.sql` is this base's own)
 - `queries/` - the named queries `tad q` answers, one SQL file each
 - `docs/` - the pages rendered from `data/` by `tad render`; never edited by hand
-- `bin/` - idealkb's generic tools for a base (`install-tad.sh`, `install-ikb.sh`, `check-licences.sh`)
+- `bin/` - idealkb's generic tools for a base (`install-tad.sh`, `install-ikb.sh`)

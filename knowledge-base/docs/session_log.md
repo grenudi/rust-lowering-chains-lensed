@@ -61,3 +61,21 @@ Rejected
 
 About
 : ra-fork
+
+---
+
+
+<a id="2026-12-09-0bsd-said-once"></a>
+### 0BSD said once
+
+Entry date
+: 2026-12-09
+
+Done
+: By the practice licence-said-once (creation-guidelines/software-engineering-canon #57; the author's ask and go of 2026-12-09, carried by b-ia-zbe): REUSE.toml and its SPDX lines removed, knowledge-base/bin/check-licences.sh and its CI step in .github/workflows/tad.yml removed, the README's licence section made one line. LICENSE was already 0BSD and Cargo.toml already says license = "0BSD".
+
+Considered
+: check-licences.sh is idealkb's generic file: the pin job may lay it back until ideal-knowledge-base releases its removal; unwired, it is harmless - delete it again then.
+
+About
+: repository

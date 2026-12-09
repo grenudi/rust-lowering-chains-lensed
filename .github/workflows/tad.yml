@@ -19,5 +19,3 @@ jobs:
         run: tad engine
       - name: Data valid, canonical, pages fresh
         run: make verify
-      - name: Every tracked file has a licence (REUSE.toml), its text present
-        run: sh knowledge-base/bin/check-licences.sh

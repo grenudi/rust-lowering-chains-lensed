@@ -57,9 +57,9 @@ assert_eq!(doc.draw(), "fn main() { let b = 2; let a = 1; }\n");
   `rhizoid/patch`) that the crate is to build against at a cut tag rhizoid writes (item ra-fork-submodule)
 - `knowledge-base/` - the tad base: decisions (with what was rejected), research, backlog, the author's turns ([its map](knowledge-base/README.md))
 - `Makefile` - `make check-rust` (what the crate's CI runs), `make verify` (the base's)
-- `.github/workflows/` - `rust.yml` (fmt, clippy, tests), `tad.yml` (the base, licences), `release.yml`
+- `.github/workflows/` - `rust.yml` (fmt, clippy, tests), `tad.yml` (the base), `release.yml`
   (release-please: tags vX.Y.Z from Conventional Commits), `commitlint.yml`
 
 ## Licence
 
-0BSD: [LICENSE](LICENSE), per path in [REUSE.toml](REUSE.toml).
+[0BSD](LICENSE).
